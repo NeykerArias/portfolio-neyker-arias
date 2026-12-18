@@ -5,6 +5,7 @@ import {Magnetic} from '@/components/Chrome';
 import Parallax from '@/components/Parallax';
 type P=typeof projects[number]&{img?:string;url?:string;repo?:string};
 const ALL=projects as P[];
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const pr=ALL.find(x=>x.slug===slug);return pr?{title:`${pr.title} — Neyker Arias`,description:pr.desc,alternates:{canonical:`/projetos/${slug}`}}:{}}
 export function generateStaticParams(){return ALL.map(p=>({slug:p.slug}))}
 export default async function Page({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params;
@@ -37,7 +38,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
       <span className="label" style={{color:'#fff'}}>Next project</span>
       <h2>{next.title}</h2>
       <div className="nextImg" style={{background:next.color}}>
-        {next.img?<img src={next.img} alt={next.title}/>:<span className="coverTitle">{next.title}</span>}
+        {next.img?<img loading="lazy" decoding="async" src={next.img} alt={next.title}/>:<span className="coverTitle">{next.title}</span>}
       </div>
     </Link>
   </>;

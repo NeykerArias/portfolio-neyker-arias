@@ -12,6 +12,7 @@ const MAIN=['nexus-flow-ai','otica-visao-prime','spine-fisio','helpdesk-arias','
 export function Hero(){
   const track=useRef<HTMLDivElement>(null);
   useEffect(()=>{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     let x=0,vel=1.2,raf=0,lastY=scrollY;
     const loop=()=>{
       const dy=scrollY-lastY;lastY=scrollY;
@@ -26,7 +27,7 @@ export function Hero(){
     return ()=>cancelAnimationFrame(raf);
   },[]);
   return <section className="hero">
-    <img className="heroPhoto" src="/neyker-rua.webp" alt="Neyker Arias"/>
+    <img className="heroPhoto" src="/neyker-rua.webp" alt="Neyker Arias" fetchPriority="high" decoding="async"/>
     <div className="heroLoc"><span>Located<br/>in Manaus, Brazil</span><Globe/></div>
     <div className="heroRole"><span className="arrow">↘</span>IT Support Analyst &amp; Software Developer</div>
     <div className="heroName"><div className="track" ref={track}>
@@ -49,11 +50,11 @@ export function Works(){
   const [active,setActive]=useState<P|null>(null);
   const float=useRef<HTMLDivElement>(null),cursor=useRef<HTMLDivElement>(null);
   useEffect(()=>{
-    if(matchMedia('(hover:none)').matches)return;
+    if(matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     let tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,raf=0;
     const move=(e:MouseEvent)=>{tx=e.clientX;ty=e.clientY};
     const loop=()=>{x+=(tx-x)*.11;y+=(ty-y)*.11;
-      if(float.current){float.current.style.left=x+'px';float.current.style.top=y+'px'}
+      if(float.current){float.current.style.left=Math.min(Math.max(x,270),innerWidth-270)+'px';float.current.style.top=Math.min(Math.max(y,205),innerHeight-205)+'px'}
       if(cursor.current){cursor.current.style.left=tx+'px';cursor.current.style.top=ty+'px'}
       raf=requestAnimationFrame(loop)};
     raf=requestAnimationFrame(loop);
@@ -64,7 +65,7 @@ export function Works(){
     <span className="label">Recent work</span>
     <div onMouseLeave={()=>setActive(null)}>
       {MAIN.map(p=>{const inner=<>
-        {p.img&&<img className="thumb" src={p.img} alt={p.title}/>}
+        {p.img&&<img className="thumb" src={p.img} alt="" loading="lazy" decoding="async"/>}
         <h3>{p.title}</h3>
         <span className="cat">{p.cat}<br/>{p.tags.join(' & ')}</span>
       </>;return p.url
@@ -72,7 +73,7 @@ export function Works(){
         : <Link key={p.slug} href={`/projetos/${p.slug}`} className="workRow fadeUp" onMouseEnter={()=>setActive(p)}>{inner}</Link>})}
     </div>
     <div ref={float} className={`previewFloat ${active?'on':''}`} style={{background:active?.color||'#1C1D20'}}>
-      {active&&(active.img?<img src={active.img} alt=""/>:<span className="coverTitle">{active.title}</span>)}
+      {active&&(active.img?<img src={active.img} alt="" loading="lazy" decoding="async"/>:<span className="coverTitle">{active.title}</span>)}
     </div>
     <div ref={cursor} className={`cursorVer ${active?'on':''}`}>View</div>
     <div className="moreWorks">

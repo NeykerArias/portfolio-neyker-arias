@@ -245,3 +245,29 @@ footer.site .ctaRow .mag{right:0}
 .tlMain p{font-size:17px;line-height:1.6;opacity:.75;max-width:620px}
 .tlOrg{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;text-align:right;padding-top:8px;line-height:1.5}
 @media(max-width:900px){.timeline{padding:20px 24px 110px}.tlRow{grid-template-columns:1fr;gap:14px;padding:30px 0}.tlPeriod{font-size:30px;white-space:normal}.tlOrg{text-align:left;padding-top:0}}
+
+/* Quality workflow 18/12 — defect repairs, approved visual kept */
+:root{--accent:#0B6FA8}
+.label{opacity:.78}
+::selection{background:#0B6FA8}
+:focus-visible{outline:3px solid #0B6FA8;outline-offset:3px}
+.field:focus-within{border-top-color:#29B6FF}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.62)}
+.field label .n{opacity:.75}
+.burgerBtn{border:1px solid rgba(255,255,255,.45);box-shadow:0 8px 30px rgba(0,0,0,.28)}
+.heroRole{text-shadow:0 2px 22px rgba(0,0,0,.55)}
+.workRow,.tableRow{cursor:none}
+.tile .tileMedia{aspect-ratio:16/10.6}
+.tile .tileMedia img{width:88%;height:86%}
+.workRow .thumb{aspect-ratio:16/10}
+.aboutCta{left:auto;right:0}
+.menuLinks a:before{left:-30px}
+.threeCols .num{opacity:.78}.tlOrg{opacity:.82}.tlMain p{opacity:.85}
+.previewFloat .coverTitle,.tile .tileMedia .coverTitle,.caseHero .coverTitle,.nextProject .coverTitle{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+@media(max-width:900px){
+ .menuPanel{padding-left:52px}
+ footer.site .ctaRow{padding-bottom:190px}
+ footer.site .ctaRow .mag{bottom:-75px}
+ .heroPhoto{height:88%}
+}

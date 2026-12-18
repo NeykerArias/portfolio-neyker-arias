@@ -14,11 +14,11 @@ export default function Page(){
   const float=useRef<HTMLDivElement>(null),cursor=useRef<HTMLDivElement>(null);
   const list=ALL.filter(p=>cat==='All'||p.cat===cat);
   useEffect(()=>{
-    if(matchMedia('(hover:none)').matches)return;
+    if(matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     let tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,raf=0;
     const move=(e:MouseEvent)=>{tx=e.clientX;ty=e.clientY};
     const loop=()=>{x+=(tx-x)*.11;y+=(ty-y)*.11;
-      if(float.current){float.current.style.left=x+'px';float.current.style.top=y+'px'}
+      if(float.current){float.current.style.left=Math.min(Math.max(x,270),innerWidth-270)+'px';float.current.style.top=Math.min(Math.max(y,205),innerHeight-205)+'px'}
       if(cursor.current){cursor.current.style.left=tx+'px';cursor.current.style.top=ty+'px'}
       raf=requestAnimationFrame(loop)};
     raf=requestAnimationFrame(loop);addEventListener('mousemove',move);
@@ -27,10 +27,10 @@ export default function Page(){
   return <section className="pageTop">
     <h1><Lines lines={['Work &']}/><span className="rl"><span style={{transitionDelay:'.09s'}}>operations<sup>{ALL.length}</sup></span></span></h1>
     <div className="filters">
-      {CATS.map(c=><button key={c} className={c===cat?'on':''} onClick={()=>setCat(c)}>{c}</button>)}
+      {CATS.map(c=><button key={c} aria-pressed={c===cat} className={c===cat?'on':''} onClick={()=>setCat(c)}>{c}</button>)}
       <div className="viewToggle">
-        <button aria-label="List view" className={view==='lista'?'on':''} onClick={()=>setView('lista')}>☰</button>
-        <button aria-label="Grid view" className={view==='grade'?'on':''} onClick={()=>setView('grade')}>▦</button>
+        <button aria-pressed={view==='lista'} aria-label="List view" className={view==='lista'?'on':''} onClick={()=>setView('lista')}>☰</button>
+        <button aria-pressed={view==='grade'} aria-label="Grid view" className={view==='grade'?'on':''} onClick={()=>setView('grade')}>▦</button>
       </div>
     </div>
     {view==='lista'
@@ -44,7 +44,7 @@ export default function Page(){
       : <div className="gridTiles">
           {list.map(p=>{const inner=<>
             <div className="tileMedia" style={{background:p.color}}>
-              {p.img?<img src={p.img} alt={p.title}/>:<span className="coverTitle">{p.title}</span>}
+              {p.img?<img src={p.img} alt="" loading="lazy" decoding="async"/>:<span className="coverTitle">{p.title}</span>}
             </div>
             <h3>{p.title}</h3>
             <div className="tileMeta"><span>{p.tags.join(' & ')}</span><span>{p.year}</span></div>
@@ -53,7 +53,7 @@ export default function Page(){
             : <Link key={p.slug} href={`/projetos/${p.slug}`} className="tile fadeUp">{inner}</Link>})}
         </div>}
     <div ref={float} className={`previewFloat ${active&&view==='lista'?'on':''}`} style={{background:active?.color||'#1C1D20'}}>
-      {active&&(active.img?<img src={active.img} alt=""/>:<span className="coverTitle">{active.title}</span>)}
+      {active&&(active.img?<img src={active.img} alt="" loading="lazy" decoding="async"/>:<span className="coverTitle">{active.title}</span>)}
     </div>
     <div ref={cursor} className={`cursorVer ${active&&view==='lista'?'on':''}`}>View</div>
     <div style={{height:150}}/>

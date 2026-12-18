@@ -1,3 +1,4 @@
+export const metadata={title:'About — Neyker Arias',description:'IT support analyst and software developer in Manaus, Brazil. Networks, cybersecurity, infrastructure and websites.',alternates:{canonical:'/sobre'},openGraph:{images:['/og-neyker.jpg'],title:'About — Neyker Arias',description:'IT support analyst and software developer in Manaus, Brazil. Networks, cybersecurity, infrastructure and websites.',url:'https://portfolio-neyker-arias.vercel.app/sobre'}};
 import Link from 'next/link';
 import {Globe,Magnetic} from '@/components/Chrome';
 import Parallax from '@/components/Parallax';

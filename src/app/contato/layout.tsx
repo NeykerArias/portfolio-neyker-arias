@@ -1,0 +1,2 @@
+export const metadata={title:'Contact — Neyker Arias',description:'Start a project with Neyker Arias — IT support, networks, security and software in Manaus, Brazil.',alternates:{canonical:'/contato'},openGraph:{images:['/og-neyker.jpg'],title:'Contact — Neyker Arias',description:'Start a project with Neyker Arias — IT support, networks, security and software in Manaus, Brazil.',url:'https://portfolio-neyker-arias.vercel.app/contato'}};
+export default function L({children}:{children:React.ReactNode}){return children}
