@@ -89,3 +89,7 @@ footer .wrap{max-width:none;padding-inline:62px}footer h2{font-size:clamp(3rem,5
 .curtain span{background:linear-gradient(#0A2A3D,#062A3D)}.curtainLogo{display:none}
 .marquee div span{font-family:Fraunces,serif;font-style:italic;text-transform:none}
 @media(max-width:900px){.grid .card:nth-child(1){grid-column:auto;margin-left:0}.logo3dInner{width:260px;height:260px}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:54px 0}.stats b{font-family:Archivo;font-size:3rem;font-weight:500;color:#29B6FF;display:block}.stats span{color:#9AA3AD;line-height:1.6}
+.cardLink{color:#8FD8FF;font-weight:600;display:inline-block;margin-top:8px}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+.brandImg{object-fit:cover;border-radius:10px}

@@ -1,3 +1,3 @@
 import '@fontsource/archivo/500.css';import '@fontsource/archivo/700.css';import '@fontsource/archivo/800.css';import '@fontsource/fraunces/500-italic.css';import '@fontsource/inter/400.css';import '@fontsource/jetbrains-mono/400.css';import './globals.css';import Chrome from '@/components/Chrome';
-export const metadata={title:'Neyker Arias — Portfólio',description:'IT Support Analyst, Networks & Cybersecurity e Software Developer em Manaus. ARIAS Tecnologia.'};
+export const metadata={title:'Neyker Arias — Portfólio',description:'IT Support Analyst, Networks & Cybersecurity e Software Developer em Manaus. ARIAS Tecnologia.',icons:{icon:'/logo-marca-crop.webp',apple:'/logo-canva.png'}};
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="pt-BR"><body><Chrome>{children}</Chrome></body></html>}
