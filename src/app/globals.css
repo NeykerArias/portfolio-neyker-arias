@@ -74,3 +74,18 @@ footer .wrap{max-width:none;padding-inline:62px}footer h2{font-size:clamp(3rem,5
 .bigArrow{position:absolute;right:0;top:-10px;font-size:5.6rem;margin:0}.wordmark{font-style:normal;transform:translateY(18%)}
 .pageTitle{font-size:clamp(2.8rem,4vw,4.5rem);font-weight:500}
 @media(max-width:900px){header{padding:16px 20px}.aboutTeaser .teaserGrid{margin-left:0}blockquote{margin-left:0}.section{padding-block:100px}footer .wrap{padding-inline:20px}.bigArrow{position:static;font-size:2.6rem}}
+/* Correção pós-auditoria 18/12: trilhos não invadem o conteúdo */
+@media(min-width:901px){.wrap{width:min(1482px,calc(100% - 320px));padding-inline:0}footer .wrap{width:auto;padding-inline:62px}}
+@media(max-width:1200px) and (min-width:901px){header{padding:24px}.navBox{gap:24px;padding:16px 24px}}
+.panel h2{font-size:clamp(2.8rem,4vw,4.5rem);font-weight:500}
+.pager{width:max-content;background:rgba(5,10,18,.72);backdrop-filter:blur(10px);padding:12px 16px;z-index:5}
+.logo3dInner{filter:drop-shadow(3px 3px 0 #0b3b5c) drop-shadow(6px 6px 0 #082f49) drop-shadow(9px 9px 0 #062238) drop-shadow(0 30px 70px rgba(41,182,255,.35))}
+@media(max-width:900px){.rail.left,.rail.right{display:none}.filters span{margin-left:0}}
+/* Fidelidade 2: objeto 3D, ritmo editorial, transição */
+.logo3dInner{width:340px;height:340px;margin:auto;filter:drop-shadow(0 30px 70px rgba(41,182,255,.35))}
+.manifestoGrid.stage0 .logo3d{transform:scale(.62)}.manifestoGrid.stage3 .logo3d{transform:scale(1.9) translateY(-12%)}
+.grid .card:nth-child(1){grid-column:2/span 2;margin-left:18%}.grid .card:nth-child(2) .cardMedia{aspect-ratio:4/5}
+.grid .card:nth-child(3){margin-top:16%}.grid .card:nth-child(5) .cardMedia{aspect-ratio:4/5}
+.curtain span{background:linear-gradient(#0A2A3D,#062A3D)}.curtainLogo{display:none}
+.marquee div span{font-family:Fraunces,serif;font-style:italic;text-transform:none}
+@media(max-width:900px){.grid .card:nth-child(1){grid-column:auto;margin-left:0}.logo3dInner{width:260px;height:260px}}
