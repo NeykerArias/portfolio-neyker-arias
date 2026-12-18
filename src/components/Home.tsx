@@ -1,19 +1,80 @@
 'use client';
-import Link from 'next/link';import {useEffect,useRef,useState} from 'react';import {projects,skills} from '@/lib/data';import {Logo} from './Chrome';import dynamic from 'next/dynamic';const Logo3D=dynamic(()=>import('./Logo3D'),{ssr:false});
-const stages=[['Suporte que resolve','Analista de suporte de TI desde 2022: hardware, software e usuários, com diagnóstico rápido e comunicação clara.'],['Redes que sustentam','Cabeamento, switches, roteadores e Wi-Fi. Formação Cisco Networking Academy em Switching, Routing and Wireless.'],['Software que entrega','Sites multipáginas, sistemas e automações com design diferenciado, animação profissional e 3D interativo.'],['Segurança como direção','CFTV IP, fundamentos de cibersegurança e o caminho para atuar como white hat.']];
-export function Manifesto(){const ref=useRef<HTMLDivElement>(null),[stage,setStage]=useState(0),[rot,setRot]=useState({x:-8,y:-18}),drag=useRef<any>(null);
- useEffect(()=>{const on=()=>{const el=ref.current;if(!el)return;const r=el.getBoundingClientRect(),p=Math.min(.999,Math.max(0,-r.top/(r.height-innerHeight)));setStage(Math.floor(p*4));if(!drag.current)setRot({x:-8+p*24,y:-24+p*70})};addEventListener('scroll',on,{passive:true});on();return ()=>removeEventListener('scroll',on)},[]);
- return <section ref={ref} className="manifesto"><div className="sticky"><div className={`wrap manifestoGrid stage${stage}`}>
- <div className="logo3d" onPointerDown={e=>drag.current={x:e.clientX,y:e.clientY,rx:rot.x,ry:rot.y}} onPointerMove={e=>{if(drag.current)setRot({x:drag.current.rx-(e.clientY-drag.current.y)/4,y:drag.current.ry+(e.clientX-drag.current.x)/3})}} onPointerUp={()=>drag.current=null} onPointerLeave={()=>drag.current=null}>
- <div className="logo3dInner"><Logo3D rot={rot}/></div></div>
- <div>{stages.map(([t,d],i)=><article key={t} className={i===stage?'stage on':'stage'}><h3>{t}</h3><p>{d}</p></article>)}
- </div></div></div></section>}
-export function ProjectCard({p,i}:{p:any;i:number}){const ref=useRef<HTMLAnchorElement>(null),[pos,setPos]=useState({x:0,y:0,o:0});
- return <Link ref={ref} href={`/projetos/${p.slug}`} className={`card ${i%3===0?'wide':''}`} onMouseMove={e=>{const r=ref.current!.getBoundingClientRect();setPos({x:e.clientX-r.left,y:e.clientY-r.top,o:1})}} onMouseLeave={()=>setPos({...pos,o:0})}>
- <div className="cardMedia" style={{background:`radial-gradient(circle at 30% 20%,${p.color}55,transparent 55%),linear-gradient(135deg,#0B1220,#05070D)`}}>{p.img?<img className="cardImg" src={p.img} alt={p.title}/>:<span className="cardLogo"><Logo/></span>}<div className="chips">{p.tags.map((t:string)=><span key={t}>{t}</span>)}</div><span className="view" style={{left:pos.x,top:pos.y,opacity:pos.o}}>View ↗</span></div>
- <div className="cardMeta"><h3>{p.title}</h3><span>{p.year}</span></div>{p.url&&<span className="cardLink">Visitar site ↗</span>}</Link>}
-export function Tabs(){const tabs=[['01','Sites & Produto','Sites multipáginas sênior, visual único por negócio, animações, 3D e UX/UI profissional.',['Home, serviços, sobre e contato','Transições suaves e scroll cinematográfico','Publicação GitHub + Vercel']],['02','Redes & Suporte','Infraestrutura confiável para a operação não parar.',['Diagnóstico HW/SW','Switches, roteadores e Wi-Fi','Documentação e rotina de suporte']],['03','Segurança & Sistemas','CFTV, automação e sistemas sob medida com acesso controlado.',['Câmeras IP Hikvision','Helpdesk e painéis','Automações e integrações']]];const [a,setA]=useState(0);
- return <section className="wrap section"><p className="eyebrow reveal">03 / O QUE FAÇO</p><h2 className="secTitle reveal">O que faço. <em>Como trabalho.</em></h2><div className="tabsGrid"><div className="tabVisual reveal"><img src={["/projeto-kora.jpg","/projeto-nexus.jpg","/projeto-otica.jpg"][a]} alt="Projeto ARIAS"/></div><div>{tabs.map(([n,t,d,list]:any,i:number)=><button key={n} className={i===a?'tab on':'tab'} onClick={()=>setA(i)}><span>{n}</span><div><h3>{t}</h3>{i===a&&<><p>{d}</p><ul>{list.map((x:string)=><li key={x}>{x}</li>)}</ul></>}</div></button>)}</div></div></section>}
-export function Carousel(){const items=[['Máquinas escrevem o repetitivo. Pessoas decidem o que importa.','Princípio de trabalho'],['Site bonito sem estrutura é só vitrine. Eu construo produto.','ARIAS Tecnologia'],['Rede estável, suporte rápido e software bem feito: a base invisível do negócio.','Infraestrutura']];const [i,setI]=useState(0);
- return <section className="wrap section"><p className="eyebrow reveal">MANIFESTO</p><blockquote className="reveal" key={i}>“{items[i][0]}”</blockquote><p className="muted">{items[i][1]}</p><div className="carBtns"><span>0{i+1} / 03</span><button onClick={()=>setI((i+2)%3)}>←</button><button onClick={()=>setI((i+1)%3)}>→</button></div></section>}
-export function Marquee(){return <div className="marquee"><div>{[...skills,...skills].map((s,i)=><span key={i}>{s} ✦</span>)}</div></div>}
+import Link from 'next/link';
+import {useEffect,useRef,useState} from 'react';
+import {projects} from '@/lib/data';
+import {Globe,Magnetic} from './Chrome';
+
+type P=typeof projects[number]&{img?:string;url?:string};
+const ALL=projects as P[];
+const MAIN=['kora-systems','nexus-flow-ai','otica-visao-prime','spine-fisio','helpdesk-arias','redes-infra']
+  .map(s=>ALL.find(p=>p.slug===s)!).filter(Boolean);
+
+export function Hero(){
+  const track=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    let x=0,vel=1.2,raf=0,lastY=scrollY;
+    const loop=()=>{
+      const dy=scrollY-lastY;lastY=scrollY;
+      vel+= (1.2+Math.min(Math.abs(dy)*.35,14)-vel)*.06;
+      x-=vel;
+      const w=track.current?track.current.scrollWidth/2:1;
+      if(-x>=w)x+=w;
+      if(track.current)track.current.style.transform=`translateX(${x}px)`;
+      raf=requestAnimationFrame(loop);
+    };
+    raf=requestAnimationFrame(loop);
+    return ()=>cancelAnimationFrame(raf);
+  },[]);
+  return <section className="hero">
+    <img className="heroPhoto" src="/neyker-rua.webp" alt="Neyker Arias"/>
+    <div className="heroLoc"><span>Localizado<br/>em Manaus, Brasil</span><Globe/></div>
+    <div className="heroRole"><span className="arrow">↘</span>Analista de Suporte de TI &amp; Desenvolvedor</div>
+    <div className="heroName"><div className="track" ref={track}>
+      <h1>Neyker Arias — Neyker Arias —&nbsp;</h1><h1 aria-hidden="true">Neyker Arias — Neyker Arias —&nbsp;</h1>
+    </div></div>
+  </section>;
+}
+
+export function AboutShort(){
+  return <section className="aboutShort">
+    <p className="big fadeUp">Suporte, redes e software com julgamento humano. Construo produtos digitais que funcionam na operação real — do diagnóstico de rede ao site multipáginas com animação e 3D.</p>
+    <div className="side fadeUp">
+      <p>Analista de suporte de TI desde 2022 e fundador da ARIAS Tecnologia. Formação Cisco Networking Academy, técnico em informática no SENAC e o caminho rumo a engenheiro de redes, software e white hat.</p>
+    </div>
+    <Magnetic><Link className="btn dark circle" href="/sobre">Sobre mim</Link></Magnetic>
+  </section>;
+}
+
+export function Works(){
+  const [active,setActive]=useState<P|null>(null);
+  const float=useRef<HTMLDivElement>(null),cursor=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    if(matchMedia('(hover:none)').matches)return;
+    let tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,raf=0;
+    const move=(e:MouseEvent)=>{tx=e.clientX;ty=e.clientY};
+    const loop=()=>{x+=(tx-x)*.11;y+=(ty-y)*.11;
+      if(float.current){float.current.style.left=x+'px';float.current.style.top=y+'px'}
+      if(cursor.current){cursor.current.style.left=tx+'px';cursor.current.style.top=ty+'px'}
+      raf=requestAnimationFrame(loop)};
+    raf=requestAnimationFrame(loop);
+    addEventListener('mousemove',move);
+    return ()=>{cancelAnimationFrame(raf);removeEventListener('mousemove',move)};
+  },[]);
+  return <section className="works">
+    <span className="label">Trabalhos recentes</span>
+    <div onMouseLeave={()=>setActive(null)}>
+      {MAIN.map(p=><Link key={p.slug} href={`/projetos/${p.slug}`} className="workRow fadeUp" onMouseEnter={()=>setActive(p)}>
+        {p.img&&<img className="thumb" src={p.img} alt={p.title}/>}
+        <h3>{p.title}</h3>
+        <span className="cat">{p.cat}<br/>{p.tags.join(' & ')}</span>
+      </Link>)}
+    </div>
+    <div ref={float} className={`previewFloat ${active?'on':''}`} style={{background:active?.color||'#1C1D20'}}>
+      {active&&(active.img?<img src={active.img} alt=""/>:<span className="coverTitle">{active.title}</span>)}
+    </div>
+    <div ref={cursor} className={`cursorVer ${active?'on':''}`}>Ver</div>
+    <div className="moreWorks">
+      <Magnetic><Link className="btn" href="/projetos">Mais trabalhos<sup>{ALL.length}</sup></Link></Magnetic>
+    </div>
+  </section>;
+}

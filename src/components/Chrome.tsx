@@ -1,23 +1,150 @@
 'use client';
-import Link from 'next/link';import {usePathname,useRouter} from 'next/navigation';import {useEffect,useRef,useState} from 'react';import Lenis from 'lenis';import gsap from 'gsap';import {ScrollTrigger} from 'gsap/ScrollTrigger';
-export function Logo(){return <img src="/logo-marca-crop.webp" alt="ARIAS" className="logoSvg brandImg"/>}
+import Link from 'next/link';
+import {usePathname,useRouter} from 'next/navigation';
+import {useEffect,useRef,useState} from 'react';
+import Lenis from 'lenis';
+
+export function Globe({size=30}:{size?:number}){
+  return <span className="globe"><svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.1"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M3.5 6h17M3.5 18h17"/></svg></span>;
+}
+
+export function Magnetic({children}:{children:React.ReactNode}){
+  const ref=useRef<HTMLSpanElement>(null);
+  useEffect(()=>{
+    const el=ref.current;if(!el||matchMedia('(hover:none)').matches)return;
+    let tx=0,ty=0,x=0,y=0,raf=0;
+    const loop=()=>{x+=(tx-x)*.14;y+=(ty-y)*.14;el.style.transform=`translate(${x}px,${y}px)`;raf=requestAnimationFrame(loop)};
+    raf=requestAnimationFrame(loop);
+    const move=(e:MouseEvent)=>{const r=el.getBoundingClientRect();tx=(e.clientX-(r.left+r.width/2))*.35;ty=(e.clientY-(r.top+r.height/2))*.35};
+    const leave=()=>{tx=0;ty=0};
+    el.addEventListener('mousemove',move);el.addEventListener('mouseleave',leave);
+    return ()=>{cancelAnimationFrame(raf);el.removeEventListener('mousemove',move);el.removeEventListener('mouseleave',leave)};
+  },[]);
+  return <span className="mag" ref={ref}>{children}</span>;
+}
+
+export function Lines({lines,delay=0}:{lines:string[];delay?:number}){
+  return <>{lines.map((l,i)=><span className="rl" key={i}><span style={{transitionDelay:`${delay+i*.09}s`}}>{l}</span></span>)}</>;
+}
+
+const GREETINGS=['Olá','Hello','Hola','Bonjour','Ciao','Hallo','こんにちは','Olá'];
+const NAV=[['/projetos','Projetos'],['/sobre','Sobre'],['/contato','Contato']];
+const PAGE_NAME:Record<string,string>={'/':'Início','/projetos':'Projetos','/sobre':'Sobre','/contato':'Contato','/abordagem':'Abordagem','/legal':'Legal'};
+
 export default function Chrome({children}:{children:React.ReactNode}){
- const path=usePathname(),router=useRouter(),[menu,setMenu]=useState(false),curtain=useRef<HTMLDivElement>(null);
- useEffect(()=>{const lenis=new Lenis({lerp:.09});const raf=(t:number)=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);gsap.registerPlugin(ScrollTrigger);lenis.on('scroll',ScrollTrigger.update);
-  gsap.utils.toArray<HTMLElement>('.reveal').forEach(el=>gsap.fromTo(el,{y:56,opacity:0,filter:'blur(10px)'},{y:0,opacity:1,filter:'blur(0px)',duration:1.15,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
-  gsap.utils.toArray<HTMLElement>('.cardMedia,.tabVisual,.widePhoto,.caseHero,.panel img').forEach(el=>{gsap.fromTo(el,{clipPath:'inset(12% 6% 12% 6%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:el,start:'top 95%',end:'top 45%',scrub:1}});
-   const img=el.querySelector('img')||(el.tagName==='IMG'?el:null);if(img)gsap.fromTo(img,{scale:1.22,yPercent:-6},{scale:1.05,yPercent:6,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:1}})});
-  gsap.utils.toArray<HTMLElement>('h1,h2').forEach(el=>gsap.fromTo(el,{y:70,opacity:0},{y:0,opacity:1,duration:1.2,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
-  return ()=>lenis.destroy()},[path]);
- const go=(e:any,href:string)=>{if(href===path)return;e.preventDefault();setMenu(false);const c=curtain.current;if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches){router.push(href);return}c.classList.add('active');setTimeout(()=>router.push(href),620);setTimeout(()=>c.classList.remove('active'),1250)};
- const links=[['/','Início'],['/projetos','Projetos'],['/sobre','Sobre'],['/abordagem','Abordagem']];
- return <><div className="gridLines"/><div ref={curtain} className="curtain">{Array.from({length:9}).map((_,i)=><span key={i} style={{transitionDelay:`${i*45}ms`}}/>)}<div className="curtainLogo"><Logo/></div></div>
- <header><Link href="/" onClick={e=>go(e,'/')} className="brand"><Logo/></Link>
- <nav className="navBox">{links.map(([h,l])=><Link key={h} href={h} onClick={e=>go(e,h)} className={path===h?'active':''}>{l}</Link>)}</nav>
- <Link href="/contato" onClick={e=>go(e,'/contato')} className="cta">Vamos conversar</Link>
- <button className="burger" onClick={()=>setMenu(!menu)} aria-label="Menu">{menu?'×':'☰'}</button></header>
- {menu&&<div className="mobileMenu">{[...links,['/contato','Contato']].map(([h,l])=><Link key={h} href={h} onClick={e=>go(e,h)}>{l}</Link>)}</div>}
- <aside className="rail left"><a href="https://github.com/NeykerArias" target="_blank">GH</a><a href="https://www.linkedin.com/in/neyker-arias-9a956b207/" target="_blank">IN</a><a href="https://www.instagram.com/arias.tecnologia/" target="_blank">IG</a></aside>
- <aside className="rail right">ARIAS</aside>
- <main>{children}</main>
- <footer><div className="wrap"><h2>Vamos construir <em>o próximo nível.</em><span className="bigArrow">↗</span></h2><a className="mail" href="mailto:ariastecnologias@gmail.com">ariastecnologias@gmail.com</a><div className="wordmark">ARIAS</div><div className="footLine"><span>© 2026 Neyker Arias</span><span>GitHub · LinkedIn · Instagram</span><span><Link href="/legal">Legal</Link> · Manaus, AM</span></div></div></footer></>}
+  const path=usePathname(),router=useRouter();
+  const [menu,setMenu]=useState(false);
+  const [burger,setBurger]=useState(false);
+  const [curtain,setCurtain]=useState<'pre'|'gone'|'enter'|'show'>('pre');
+  const [word,setWord]=useState(GREETINGS[0]);
+  const [time,setTime]=useState('');
+  const busy=useRef(false);
+  const darkPage=path==='/contato';
+
+  /* preloader */
+  useEffect(()=>{
+    let i=0;
+    const iv=setInterval(()=>{i++;if(i<GREETINGS.length)setWord(GREETINGS[i])},240);
+    const t=setTimeout(()=>{clearInterval(iv);setCurtain('gone')},2050);
+    return ()=>{clearInterval(iv);clearTimeout(t)};
+  },[]);
+
+  /* lenis + burger + reveals */
+  useEffect(()=>{
+    const lenis=new Lenis({lerp:.09});
+    let raf=0;const loop=(t:number)=>{lenis.raf(t);raf=requestAnimationFrame(loop)};
+    raf=requestAnimationFrame(loop);
+    const onScroll=()=>setBurger(scrollY>innerHeight*.85);
+    addEventListener('scroll',onScroll,{passive:true});onScroll();
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+    const scan=()=>document.querySelectorAll('.rl:not(.in),.fadeUp:not(.in)').forEach(el=>io.observe(el));
+    scan();const mo=new MutationObserver(scan);mo.observe(document.body,{childList:true,subtree:true});
+    return ()=>{cancelAnimationFrame(raf);lenis.destroy();removeEventListener('scroll',onScroll);io.disconnect();mo.disconnect()};
+  },[path]);
+
+  /* relógio Manaus */
+  useEffect(()=>{
+    const f=()=>setTime(new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'America/Manaus'}).format(new Date()));
+    f();const iv=setInterval(f,1000);return ()=>clearInterval(iv);
+  },[]);
+
+  /* transição de página */
+  useEffect(()=>{
+    const click=(e:MouseEvent)=>{
+      const a=(e.target as HTMLElement).closest('a');if(!a)return;
+      const href=a.getAttribute('href');if(!href||!href.startsWith('/')||a.target==='_blank')return;
+      if(href===path||busy.current){if(href===path)e.preventDefault();return}
+      e.preventDefault();busy.current=true;setMenu(false);
+      setWord(PAGE_NAME[href]||'Projeto');
+      setCurtain('enter');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>setCurtain('show')));
+      setTimeout(()=>{router.push(href);scrollTo(0,0);
+        setTimeout(()=>{setCurtain('gone');busy.current=false},450);
+      },680);
+    };
+    document.addEventListener('click',click);
+    return ()=>document.removeEventListener('click',click);
+  },[path,router]);
+
+  useEffect(()=>{setMenu(false)},[path]);
+
+  return <>
+    <div className={`curtain ${curtain==='gone'?'gone':curtain}`} aria-hidden={curtain==='gone'}>
+      <div className="word"><span className="dot"/>{word}</div>
+    </div>
+
+    <header className={`site ${darkPage?'onDark':''}`}>
+      <Link className="brand" href="/"><span>© Neyker Arias</span><span>© ARIAS Tecnologia</span></Link>
+      <nav className="top">
+        {NAV.map(([href,label])=><Link key={href} href={href} className={path===href?'active':''}>{label}</Link>)}
+      </nav>
+    </header>
+
+    <button className={`burgerBtn ${burger||menu?'visible':''}`} aria-label="Abrir menu" onClick={()=>setMenu(true)}>
+      <span><i/><i/></span>
+    </button>
+    <div className={`menuOverlay ${menu?'open':''}`} onClick={()=>setMenu(false)}/>
+    <aside className={`menuPanel ${menu?'open':''}`} aria-hidden={!menu}>
+      <Magnetic><button className="closeBtn" aria-label="Fechar menu" onClick={()=>setMenu(false)}>×</button></Magnetic>
+      <span className="label">Navigation</span>
+      <nav className="menuLinks">
+        <Link href="/" className={path==='/'?'active':''}>Início</Link>
+        {NAV.map(([href,label])=><Link key={href} href={href} className={path===href?'active':''}>{label}</Link>)}
+      </nav>
+      <div className="menuFoot">
+        <span className="label">Socials</span>
+        <div className="socials">
+          <a href="https://github.com/NeykerArias" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/neyker-arias-9a956b207/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://instagram.com/arias.tecnologia" target="_blank" rel="noreferrer">Instagram</a>
+        </div>
+      </div>
+    </aside>
+
+    <main>{children}</main>
+
+    {path!=='/contato'&&<footer className="site">
+      <div className="ctaRow">
+        <div className="avatarRow">
+          <img className="avatar" src="/neyker-estudio.webp" alt="Neyker Arias"/>
+          <h2>Vamos trabalhar<br/>juntos</h2>
+        </div>
+        <Magnetic><Link className="btn blue circle" href="/contato">Falar comigo</Link></Magnetic>
+      </div>
+      <div className="pills">
+        <Magnetic><a className="btn" href="mailto:ariastecnologias@gmail.com">ariastecnologias@gmail.com</a></Magnetic>
+        <Magnetic><a className="btn" href="https://wa.me/5592982375858" target="_blank" rel="noreferrer">(92) 98237-5858</a></Magnetic>
+      </div>
+      <div className="footBar">
+        <span><span className="label" style={{display:'block',marginBottom:8}}>Versão</span>© 2026 Neyker Arias</span>
+        <span><span className="label" style={{display:'block',marginBottom:8}}>Hora local</span>Manaus, AM — {time}</span>
+        <span><span className="label" style={{display:'block',marginBottom:8}}>Socials</span>
+          <span className="socials">
+            <a href="https://github.com/NeykerArias" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/neyker-arias-9a956b207/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://instagram.com/arias.tecnologia" target="_blank" rel="noreferrer">Instagram</a>
+          </span></span>
+      </div>
+    </footer>}
+  </>;
+}
