@@ -31,6 +31,29 @@ export default function Page(){
         <figcaption><span className="label">Support, networks &amp; code — same desk</span></figcaption>
       </figure>
     </section>
+    <section className="knowledge">
+      <span className="label fadeUp">Knowledge &amp; skills</span>
+      <div className="knowGrid">
+        {[
+          ['Support & Infrastructure',['IT support — hardware & software','Troubleshooting & diagnostics','Data management','Helpdesk operations','User support & documentation']],
+          ['Networks & Security',['Cisco routing & switching','Wireless networks & Wi-Fi','Network diagnostics','IP CCTV — Hikvision','Cybersecurity & white-hat studies']],
+          ['Software & Web',['TypeScript & Node.js','Next.js & React','Astro','SQLite & Supabase','Automations & helpdesk systems']],
+          ['Motion & Design',['Senior UX/UI','Three.js & interactive 3D','GSAP animation','Scroll experiences','Multi-page websites']],
+        ].map(([title,items])=><div className="fadeUp" key={title as string}><h3>{title}</h3><ul>{(items as string[]).map(i=><li key={i}>{i}</li>)}</ul></div>)}
+      </div>
+      <div className="knowGrid two">
+        <div className="fadeUp"><h3>Languages</h3><ul>
+          <li>Portuguese — Native</li><li>Spanish — Native</li><li>English — Intermediate / Advanced</li><li>French — Basic</li><li>Italian — Basic</li>
+        </ul></div>
+        <div className="fadeUp"><h3>Education &amp; training</h3><ul>
+          <li>Cisco Networking Academy — CCNA: Introduction to Networks (course completion, 2026)</li>
+          <li>Cisco Networking Academy — CCNA: Switching, Routing and Wireless Essentials (course completion, 2026)</li>
+          <li>SENAC — IT Technician program (in progress, 2026–2027)</li>
+          <li>High school — completed</li>
+          <li>IT Support Analyst — in operations since 2022</li>
+        </ul></div>
+      </div>
+    </section>
     <section className="threeCols">
       <h2 className="helpTitle fadeUp">I can help you with…</h2>
       <div className="fadeUp"><span className="num">01</span><h3>Support &amp; Networks</h3><p>Fast diagnostics, stable connectivity, Wi-Fi, switches and routers. Real operations since 2022, with clear documentation and communication with every user.</p></div>

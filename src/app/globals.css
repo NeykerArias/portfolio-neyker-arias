@@ -223,3 +223,11 @@ footer.site .ctaRow .mag{right:0}
  .aboutPhoto.street{width:100%}
  .aboutPhoto.desk{width:88%;margin-top:56px}
 }
+.knowledge{padding:40px var(--pad) 150px;border-top:1px solid rgba(28,29,32,.15)}
+.knowledge>.label{display:block;margin:70px 0 50px}
+.knowGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:50px}
+.knowGrid.two{grid-template-columns:1fr 1.4fr;margin-top:90px}
+.knowGrid h3{font-size:clamp(22px,1.8vw,30px);font-weight:500;border-bottom:1px solid rgba(28,29,32,.2);padding-bottom:22px;margin-bottom:26px}
+.knowGrid ul{list-style:none}
+.knowGrid li{font-size:17px;line-height:1.5;padding:9px 0;border-bottom:1px solid rgba(28,29,32,.08);opacity:.85}
+@media(max-width:900px){.knowledge{padding:20px 24px 110px}.knowGrid,.knowGrid.two{grid-template-columns:1fr;gap:56px}}
