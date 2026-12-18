@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ARIAS Tecnologia">
+<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset=".55" stop-color="#29B6FF"/><stop offset="1" stop-color="#67E8F9"/></linearGradient></defs>
+<rect width="512" height="512" rx="96" fill="#05070D"/>
+<ellipse cx="256" cy="278" rx="178" ry="72" fill="none" stroke="url(#g)" stroke-width="7" transform="rotate(-18 256 278)" opacity=".9"/>
+<path d="M256 92 L392 408 H338 L256 204 L174 408 H120 Z" fill="url(#g)"/>
+<path d="M188 330 H324 L306 286 H206 Z" fill="url(#g)"/>
+<g stroke="#67E8F9" stroke-width="6" stroke-linecap="round"><path d="M256 108 L188 286 L256 330 L324 286 Z" fill="none"/><path d="M188 286 H324"/></g>
+<g fill="#A5F3FC"><circle cx="256" cy="108" r="17"/><circle cx="188" cy="286" r="14"/><circle cx="324" cy="286" r="14"/><circle cx="256" cy="330" r="15"/><circle cx="140" cy="408" r="15"/><circle cx="372" cy="408" r="15"/></g>
+<g fill="#29B6FF"><rect x="238" y="52" width="10" height="10"/><rect x="256" y="40" width="10" height="10"/><rect x="256" y="64" width="10" height="10"/><rect x="274" y="52" width="10" height="10"/></g>
+</svg>

@@ -1,0 +1,4 @@
+export default function Page(){const panels=[['01','Sites & Produto','Estrutura própria para cada negócio, visual único e conversão clara.','Multipáginas · 3D · Animação'],['02','Redes & Suporte','Diagnóstico, estabilidade e documentação para a operação respirar.','Cisco · Wi-Fi · Infraestrutura'],['03','Segurança & Sistemas','Acesso controlado, CFTV e sistemas sob medida.','Hikvision · Helpdesk · Automação']];
+return <section className="wrap pageTop"><p className="eyebrow">ABORDAGEM</p><h1 className="pageTitle">Três frentes,<br/><em>um padrão.</em></h1>
+{panels.map(([n,t,d,tags])=><article className="panel" id={n} key={n}><div><span className="num">{n}</span><h2>{t}</h2><p>{d}</p><p className="muted">{tags}</p></div><img src="/neyker-estudio.webp" alt=""/></article>)}
+<nav className="pager">{panels.map(([n])=><a key={n} href={`#${n}`}>{n}</a>)}</nav></section>}

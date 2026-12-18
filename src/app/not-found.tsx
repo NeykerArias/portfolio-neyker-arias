@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function Page(){return <section className="wrap pageTop notFound"><b>404</b><div><h1 className="pageTitle">Rota fora<br/><em>do mapa.</em></h1><Link className="btn" href="/">Voltar ao início ↗</Link></div></section>}
