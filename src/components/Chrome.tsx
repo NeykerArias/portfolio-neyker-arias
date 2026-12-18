@@ -9,12 +9,12 @@ export default function Chrome({children}:{children:React.ReactNode}){
  const go=(e:any,href:string)=>{if(href===path)return;e.preventDefault();setMenu(false);const c=curtain.current;if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches){router.push(href);return}c.classList.add('active');setTimeout(()=>router.push(href),620);setTimeout(()=>c.classList.remove('active'),1250)};
  const links=[['/','Início'],['/projetos','Projetos'],['/sobre','Sobre'],['/abordagem','Abordagem']];
  return <><div className="gridLines"/><div ref={curtain} className="curtain">{Array.from({length:9}).map((_,i)=><span key={i} style={{transitionDelay:`${i*45}ms`}}/>)}<div className="curtainLogo"><Logo/></div></div>
- <header><Link href="/" onClick={e=>go(e,'/')} className="brand"><Logo/><b>NEY­KER ARIAS</b></Link>
+ <header><Link href="/" onClick={e=>go(e,'/')} className="brand"><Logo/></Link>
  <nav className="navBox">{links.map(([h,l])=><Link key={h} href={h} onClick={e=>go(e,h)} className={path===h?'active':''}>{l}</Link>)}</nav>
- <Link href="/contato" onClick={e=>go(e,'/contato')} className="cta">Vamos conversar ↗</Link>
+ <Link href="/contato" onClick={e=>go(e,'/contato')} className="cta">Vamos conversar</Link>
  <button className="burger" onClick={()=>setMenu(!menu)} aria-label="Menu">{menu?'×':'☰'}</button></header>
  {menu&&<div className="mobileMenu">{[...links,['/contato','Contato']].map(([h,l])=><Link key={h} href={h} onClick={e=>go(e,h)}>{l}</Link>)}</div>}
- <aside className="rail left"><a href="https://github.com/NeykerArias" target="_blank">GH</a><a href="https://www.linkedin.com/in/neyker-arias-9a956b207/" target="_blank">IN</a><a href="https://www.instagram.com/arias.tecnologia/" target="_blank">IG</a><span>PT</span></aside>
- <aside className="rail right">ARIAS TECNOLOGIA — MANAUS · BRASIL</aside>
+ <aside className="rail left"><a href="https://github.com/NeykerArias" target="_blank">GH</a><a href="https://www.linkedin.com/in/neyker-arias-9a956b207/" target="_blank">IN</a><a href="https://www.instagram.com/arias.tecnologia/" target="_blank">IG</a></aside>
+ <aside className="rail right">ARIAS</aside>
  <main>{children}</main>
- <footer><div className="wrap"><p className="eyebrow">TEM UM PROJETO EM MENTE?</p><h2>Vamos construir<br/><em>o próximo nível.</em><span className="bigArrow">↗</span></h2><a className="mail" href="mailto:ariastecnologias@gmail.com">ariastecnologias@gmail.com</a><div className="wordmark">ARIAS</div><div className="footLine"><span>© 2026 Neyker Arias</span><span>GitHub · LinkedIn · Instagram</span><span><Link href="/legal">Legal</Link> · Manaus, AM</span></div></div></footer></>}
+ <footer><div className="wrap"><h2>Vamos construir <em>o próximo nível.</em><span className="bigArrow">↗</span></h2><a className="mail" href="mailto:ariastecnologias@gmail.com">ariastecnologias@gmail.com</a><div className="wordmark">ARIAS</div><div className="footLine"><span>© 2026 Neyker Arias</span><span>GitHub · LinkedIn · Instagram</span><span><Link href="/legal">Legal</Link> · Manaus, AM</span></div></div></footer></>}

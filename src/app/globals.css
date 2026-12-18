@@ -46,3 +46,31 @@ footer{padding:130px 0 36px;background:linear-gradient(180deg,transparent,rgba(3
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:900px){.rail.left,.rail.right{display:none}}
 img{max-width:100%}
+/* Fidelidade ao modelo: escala contida, centro, respiro */
+body:before{background:linear-gradient(100deg,rgba(10,74,99,.85),rgba(6,42,61,.55) 38%,rgba(3,7,13,.96) 72%)}
+.wrap{max-width:1482px}
+.eyebrow{font-family:Inter,sans-serif;color:#C7D2E0;font-size:.8rem;font-weight:600}
+header{padding:32px 62px}.logoSvg{width:52px;height:52px}.navBox{padding:20px 44px;gap:48px}.navBox a{font-weight:500;font-size:.95rem}
+.cta{padding:15px 34px;font-weight:500}
+.rail.left{left:62px;top:50%;transform:translateY(-50%);gap:48px}.rail.left a{width:64px;height:64px;display:grid;place-items:center;font-size:.8rem;background:transparent}
+.rail.right{right:0;top:50%;transform:translateY(-50%);height:200px;width:64px;display:grid;place-items:center;font-size:1rem;letter-spacing:.3em}
+.hero{align-items:center;text-align:center;padding-top:120px}.hero h1{font-size:clamp(2.6rem,3.4vw,3.75rem);font-weight:500;line-height:1.12}.hero h1 em{color:#F2F2F0}
+.heroSub{max-width:580px;font-size:1.125rem}.heroBtns{margin:36px 0 auto}.btn.heroBtn{background:rgba(5,10,18,.55);border:1px solid rgba(255,255,255,.35);font-weight:500;padding:15px 44px}
+.marquee{width:100%;border:0;margin-top:auto;padding-bottom:34px}.marquee div{color:#7E8B9B;font-weight:500;text-transform:none;font-size:1.05rem;gap:70px}
+.manifestoGrid{transition:.6s}.manifestoGrid.stage1 .logo3d{order:2}.manifestoGrid.stage1>div:last-child{order:1;text-align:right}
+.manifestoGrid.stage3 .logo3d{transform:scale(1.5)}
+.logo3d .logoSvg{width:215px}.stage h3{font-size:clamp(2.6rem,3.6vw,4rem);font-weight:500}.stage p{font-size:1.19rem;max-width:560px}
+.section{padding-block:170px}.secTitle{font-size:clamp(2.8rem,4vw,4.5rem);font-weight:500;margin:20px 0 54px}
+.secHead h2,.aboutTeaser h2{font-size:clamp(2.8rem,4vw,4.5rem);font-weight:500}
+.cardMedia{border:0}.cardImg{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.chips{top:0;right:0;gap:0}.chips span{padding:8px 14px;font-size:.68rem}
+.view{background:#F2F2F0;color:#05070D;font-weight:600;padding:18px 26px}
+.cardMeta h3{font-size:1.75rem;font-weight:500}.card:hover .cardMeta h3{color:#29B6FF}
+.aboutTeaser .teaserGrid{margin-left:30%;grid-template-columns:1fr}.teaserGrid p{font-size:1.5rem;line-height:1.55}
+.tabVisual img{min-height:0;aspect-ratio:16/9;height:auto}.tab h3{font-size:3rem;font-weight:500}
+blockquote{font-family:Archivo,sans-serif;font-style:normal;font-size:clamp(2rem,2.8vw,3rem);font-weight:400;margin-left:30%;max-width:1030px}
+.award{font-weight:400;padding:20px 0}.award b{font-weight:500}
+footer .wrap{max-width:none;padding-inline:62px}footer h2{font-size:clamp(3rem,5vw,5.75rem);font-weight:500;position:relative}
+.bigArrow{position:absolute;right:0;top:-10px;font-size:5.6rem;margin:0}.wordmark{font-style:normal;transform:translateY(18%)}
+.pageTitle{font-size:clamp(2.8rem,4vw,4.5rem);font-weight:500}
+@media(max-width:900px){header{padding:16px 20px}.aboutTeaser .teaserGrid{margin-left:0}blockquote{margin-left:0}.section{padding-block:100px}footer .wrap{padding-inline:20px}.bigArrow{position:static;font-size:2.6rem}}
