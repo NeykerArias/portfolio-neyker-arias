@@ -29,7 +29,7 @@ export function Lines({lines,delay=0}:{lines:string[];delay?:number}){
 
 const GREETINGS=['Hello','Hola','Bonjour','Ciao','Hallo','Olá','こんにちは','Hello'];
 const NAV=[['/projetos','Work'],['/sobre','About'],['/contato','Contact']];
-const PAGE_NAME:Record<string,string>={'/':'Home','/projetos':'Work','/sobre':'About','/contato':'Contact','/abordagem':'About','/legal':'Legal'};
+const PAGE_NAME:Record<string,string>={'/':'Home','/projetos':'Work','/sobre':'About','/contato':'Contact','/abordagem':'About','/legal':'Legal','/privacy':'Privacy','/terms':'Terms','/cookies':'Cookies'};
 
 export default function Chrome({children}:{children:React.ReactNode}){
   const path=usePathname(),router=useRouter();
@@ -141,7 +141,7 @@ export default function Chrome({children}:{children:React.ReactNode}){
         <Magnetic><a className="btn" href="https://wa.me/5592982375858" target="_blank" rel="noreferrer">+55 92 98237-5858</a></Magnetic>
       </div>
       <div className="footBar">
-        <span><span className="label" style={{display:'block',marginBottom:8}}>Version</span>© 2026 Neyker Arias</span>
+        <span><span className="label" style={{display:'block',marginBottom:8}}>Version</span>© 2026 Neyker Arias<br/><span className="socials" style={{marginTop:10}}><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/cookies">Cookies</Link></span></span>
         <span><span className="label" style={{display:'block',marginBottom:8}}>Local time</span>Manaus, Brazil — {time}</span>
         <span><span className="label" style={{display:'block',marginBottom:8}}>Socials</span>
           <span className="socials">
