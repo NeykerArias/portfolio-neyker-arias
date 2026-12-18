@@ -231,3 +231,17 @@ footer.site .ctaRow .mag{right:0}
 .knowGrid ul{list-style:none}
 .knowGrid li{font-size:17px;line-height:1.5;padding:9px 0;border-bottom:1px solid rgba(28,29,32,.08);opacity:.85}
 @media(max-width:900px){.knowledge{padding:20px 24px 110px}.knowGrid,.knowGrid.two{grid-template-columns:1fr;gap:56px}}
+
+/* Career timeline — Dennis style: hairlines, large years, labels */
+.timeline{padding:40px var(--pad) 150px;border-top:1px solid rgba(28,29,32,.15)}
+.timeline>.label{display:block;margin:70px 0 34px}
+.timeline .helpTitle{margin-bottom:70px;line-height:1.05}
+.tlGroup{margin-top:80px}
+.tlGroup>.label{display:block;margin-bottom:10px}
+.tlRow{display:grid;grid-template-columns:minmax(190px,22vw) 1fr minmax(180px,20vw);gap:50px;align-items:start;padding:38px 0;border-top:1px solid rgba(28,29,32,.18)}
+.tlRow:last-child{border-bottom:1px solid rgba(28,29,32,.18)}
+.tlPeriod{font-size:clamp(26px,2.3vw,42px);font-weight:500;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.tlMain h3{font-size:clamp(22px,1.8vw,32px);font-weight:500;line-height:1.15;margin-bottom:12px}
+.tlMain p{font-size:17px;line-height:1.6;opacity:.75;max-width:620px}
+.tlOrg{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;text-align:right;padding-top:8px;line-height:1.5}
+@media(max-width:900px){.timeline{padding:20px 24px 110px}.tlRow{grid-template-columns:1fr;gap:14px;padding:30px 0}.tlPeriod{font-size:30px;white-space:normal}.tlOrg{text-align:left;padding-top:0}}

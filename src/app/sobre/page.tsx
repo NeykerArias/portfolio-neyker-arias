@@ -54,6 +54,41 @@ export default function Page(){
         </ul></div>
       </div>
     </section>
+
+    <section className="timeline">
+      <span className="label fadeUp">Career timeline</span>
+      <h2 className="helpTitle fadeUp">Experience, training<br/>&amp; certifications</h2>
+      <div className="tlGroup">
+        <span className="label fadeUp">Experience</span>
+        {[
+          ['2023 — Present','IT Support Analyst',"McDonald's — Manaus",'Helpdesk, infrastructure, hardware, networks, operating systems, maintenance and technical documentation.'],
+          ['Oct 2023 — Jun 2025','IT Support Analyst Assistant',"McDonald's",'Networks, technical support, hardware, infrastructure and teamwork.'],
+          ['Mar — Sep 2023','Attendant',"McDonald's",'Customer service.'],
+        ].map(([period,role,org,desc])=><article className="tlRow fadeUp" key={role+period}>
+          <div className="tlPeriod">{period}</div>
+          <div className="tlMain"><h3>{role}</h3><p>{desc}</p></div>
+          <div className="tlOrg">{org}</div>
+        </article>)}
+      </div>
+      <div className="tlGroup">
+        <span className="label fadeUp">Training &amp; certifications</span>
+        {[
+          ['2026','CCNA: Switching, Routing and Wireless Essentials','Cisco Networking Academy','Course completion — switching, routing and wireless essentials.'],
+          ['2026','CCNA: Introduction to Networks / Network Fundamentals','Cisco Networking Academy','Course completion — network fundamentals.'],
+          ['2026','AI Fundamentals','Cisco Networking Academy','Course completion — artificial intelligence fundamentals.'],
+          ['May 2026','HCSA-CCTV','Hikvision','Certified in CCTV — valid until October 2036.'],
+          ['2026','Front-End Development','Samsung Ocean','Front-end training.'],
+          ['In progress','IT Technician','SENAC Brasil','Technical program in information technology, currently in progress.'],
+          ['Aug 2025','Python Data Immersion','Alura','Data immersion with Python.'],
+          ['Oct 2024','Computer Hardware Basics','Cisco Networking Academy','Course completion — computer hardware fundamentals.'],
+          ['2018 — 2019','Advanced IT','INCES','Advanced information technology training.'],
+        ].map(([period,role,org,desc])=><article className="tlRow fadeUp" key={role+period}>
+          <div className="tlPeriod">{period}</div>
+          <div className="tlMain"><h3>{role}</h3><p>{desc}</p></div>
+          <div className="tlOrg">{org}</div>
+        </article>)}
+      </div>
+    </section>
     <section className="threeCols">
       <h2 className="helpTitle fadeUp">I can help you with…</h2>
       <div className="fadeUp"><span className="num">01</span><h3>Support &amp; Networks</h3><p>Fast diagnostics, stable connectivity, Wi-Fi, switches and routers. Real operations since 2022, with clear documentation and communication with every user.</p></div>
