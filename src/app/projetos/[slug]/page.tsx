@@ -14,27 +14,27 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
     <section className="pageTop" style={{paddingBottom:0}}>
       <h1>{p.title}</h1>
       <div className="caseMeta">
-        <div><span className="label">Categoria</span><b>{p.cat}</b></div>
-        <div><span className="label">Serviços</span><b>{p.tags.join(' & ')}</b></div>
-        <div><span className="label">Ano</span><b>{p.year}</b></div>
+        <div><span className="label">Category</span><b>{p.cat}</b></div>
+        <div><span className="label">Services</span><b>{p.tags.join(' & ')}</b></div>
+        <div><span className="label">Year</span><b>{p.year}</b></div>
       </div>
     </section>
     <div className="caseHeroWrap">
       <div className="caseHero" style={{background:p.color}}>
         {p.img?<Parallax src={p.img} alt={p.title}/>:<span className="coverTitle">{p.title}</span>}
       </div>
-      {p.url&&<span className="liveBtn"><Magnetic><a className="btn blue circle" href={p.url} target="_blank" rel="noreferrer">Site ao vivo ↗</a></Magnetic></span>}
+      {p.url&&<span className="liveBtn"><Magnetic><a className="btn blue circle" href={p.url} target="_blank" rel="noreferrer">Live site ↗</a></Magnetic></span>}
     </div>
     <section className="caseBody">
-      <span className="label">Sobre o projeto</span>
+      <span className="label">About the project</span>
       <div>
         <p>{p.desc}</p>
-        {p.repo&&<p style={{marginTop:30}}><a href={p.repo} target="_blank" rel="noreferrer" style={{borderBottom:'1px solid currentColor'}}>Ver código no GitHub ↗</a></p>}
-        {p.cat==='Modelos'&&<p style={{marginTop:30,opacity:.65}}>Modelo de demonstração da ARIAS Tecnologia, com empresa fictícia, criado para mostrar estrutura, movimento e padrão visual aplicáveis ao seu negócio.</p>}
+        {p.repo&&<p style={{marginTop:30}}><a href={p.repo} target="_blank" rel="noreferrer" style={{borderBottom:'1px solid currentColor'}}>View code on GitHub ↗</a></p>}
+        {p.cat==='Models'&&<p style={{marginTop:30,opacity:.65}}>A concept model by ARIAS Tecnologia, built around a fictional company to showcase the structure, motion and visual standard that can be applied to your business.</p>}
       </div>
     </section>
     <Link href={`/projetos/${next.slug}`} className="nextProject">
-      <span className="label" style={{color:'#fff'}}>Próximo projeto</span>
+      <span className="label" style={{color:'#fff'}}>Next project</span>
       <h2>{next.title}</h2>
       <div className="nextImg" style={{background:next.color}}>
         {next.img?<img src={next.img} alt={next.title}/>:<span className="coverTitle">{next.title}</span>}

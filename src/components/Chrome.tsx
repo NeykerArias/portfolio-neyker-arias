@@ -27,9 +27,9 @@ export function Lines({lines,delay=0}:{lines:string[];delay?:number}){
   return <>{lines.map((l,i)=><span className="rl" key={i}><span style={{transitionDelay:`${delay+i*.09}s`}}>{l}</span></span>)}</>;
 }
 
-const GREETINGS=['Olá','Hello','Hola','Bonjour','Ciao','Hallo','こんにちは','Olá'];
-const NAV=[['/projetos','Projetos'],['/sobre','Sobre'],['/contato','Contato']];
-const PAGE_NAME:Record<string,string>={'/':'Início','/projetos':'Projetos','/sobre':'Sobre','/contato':'Contato','/abordagem':'Abordagem','/legal':'Legal'};
+const GREETINGS=['Hello','Hola','Bonjour','Ciao','Hallo','Olá','こんにちは','Hello'];
+const NAV=[['/projetos','Work'],['/sobre','About'],['/contato','Contact']];
+const PAGE_NAME:Record<string,string>={'/':'Home','/projetos':'Work','/sobre':'About','/contato':'Contact','/abordagem':'About','/legal':'Legal'};
 
 export default function Chrome({children}:{children:React.ReactNode}){
   const path=usePathname(),router=useRouter();
@@ -64,7 +64,7 @@ export default function Chrome({children}:{children:React.ReactNode}){
 
   /* relógio Manaus */
   useEffect(()=>{
-    const f=()=>setTime(new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'America/Manaus'}).format(new Date()));
+    const f=()=>setTime(new Intl.DateTimeFormat('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'America/Manaus'}).format(new Date()));
     f();const iv=setInterval(f,1000);return ()=>clearInterval(iv);
   },[]);
 
@@ -75,7 +75,7 @@ export default function Chrome({children}:{children:React.ReactNode}){
       const href=a.getAttribute('href');if(!href||!href.startsWith('/')||a.target==='_blank')return;
       if(href===path||busy.current){if(href===path)e.preventDefault();return}
       e.preventDefault();busy.current=true;setMenu(false);
-      setWord(PAGE_NAME[href]||'Projeto');
+      setWord(PAGE_NAME[href]||'Work');
       setCurtain('enter');
       requestAnimationFrame(()=>requestAnimationFrame(()=>setCurtain('show')));
       setTimeout(()=>{router.push(href);scrollTo(0,0);
@@ -100,15 +100,15 @@ export default function Chrome({children}:{children:React.ReactNode}){
       </nav>
     </header>
 
-    <button className={`burgerBtn ${burger||menu?'visible':''}`} aria-label="Abrir menu" onClick={()=>setMenu(true)}>
+    <button className={`burgerBtn ${burger||menu?'visible':''}`} aria-label="Open menu" onClick={()=>setMenu(true)}>
       <span><i/><i/></span>
     </button>
     <div className={`menuOverlay ${menu?'open':''}`} onClick={()=>setMenu(false)}/>
     <aside className={`menuPanel ${menu?'open':''}`} aria-hidden={!menu}>
-      <Magnetic><button className="closeBtn" aria-label="Fechar menu" onClick={()=>setMenu(false)}>×</button></Magnetic>
+      <Magnetic><button className="closeBtn" aria-label="Close menu" onClick={()=>setMenu(false)}>×</button></Magnetic>
       <span className="label">Navigation</span>
       <nav className="menuLinks">
-        <Link href="/" className={path==='/'?'active':''}>Início</Link>
+        <Link href="/" className={path==='/'?'active':''}>Home</Link>
         {NAV.map(([href,label])=><Link key={href} href={href} className={path===href?'active':''}>{label}</Link>)}
       </nav>
       <div className="menuFoot">
@@ -127,17 +127,17 @@ export default function Chrome({children}:{children:React.ReactNode}){
       <div className="ctaRow">
         <div className="avatarRow">
           <img className="avatar" src="/neyker-estudio.webp" alt="Neyker Arias"/>
-          <h2>Vamos trabalhar<br/>juntos</h2>
+          <h2>Let's work<br/>together</h2>
         </div>
-        <Magnetic><Link className="btn blue circle" href="/contato">Falar comigo</Link></Magnetic>
+        <Magnetic><Link className="btn blue circle" href="/contato">Get in touch</Link></Magnetic>
       </div>
       <div className="pills">
         <Magnetic><a className="btn" href="mailto:ariastecnologias@gmail.com">ariastecnologias@gmail.com</a></Magnetic>
         <Magnetic><a className="btn" href="https://wa.me/5592982375858" target="_blank" rel="noreferrer">(92) 98237-5858</a></Magnetic>
       </div>
       <div className="footBar">
-        <span><span className="label" style={{display:'block',marginBottom:8}}>Versão</span>© 2026 Neyker Arias</span>
-        <span><span className="label" style={{display:'block',marginBottom:8}}>Hora local</span>Manaus, AM — {time}</span>
+        <span><span className="label" style={{display:'block',marginBottom:8}}>Version</span>© 2026 Neyker Arias</span>
+        <span><span className="label" style={{display:'block',marginBottom:8}}>Local time</span>Manaus, Brazil — {time}</span>
         <span><span className="label" style={{display:'block',marginBottom:8}}>Socials</span>
           <span className="socials">
             <a href="https://github.com/NeykerArias" target="_blank" rel="noreferrer">GitHub</a>

@@ -6,7 +6,7 @@ import {Globe,Magnetic} from './Chrome';
 
 type P=typeof projects[number]&{img?:string;url?:string};
 const ALL=projects as P[];
-const MAIN=['kora-systems','nexus-flow-ai','otica-visao-prime','spine-fisio','helpdesk-arias','redes-infra']
+const MAIN=['nexus-flow-ai','otica-visao-prime','spine-fisio','helpdesk-arias','redes-infra','cftv-seguranca']
   .map(s=>ALL.find(p=>p.slug===s)!).filter(Boolean);
 
 export function Hero(){
@@ -27,8 +27,8 @@ export function Hero(){
   },[]);
   return <section className="hero">
     <img className="heroPhoto" src="/neyker-rua.webp" alt="Neyker Arias"/>
-    <div className="heroLoc"><span>Localizado<br/>em Manaus, Brasil</span><Globe/></div>
-    <div className="heroRole"><span className="arrow">↘</span>Analista de Suporte de TI &amp; Desenvolvedor</div>
+    <div className="heroLoc"><span>Located<br/>in Manaus, Brazil</span><Globe/></div>
+    <div className="heroRole"><span className="arrow">↘</span>IT Support Analyst &amp; Software Developer</div>
     <div className="heroName"><div className="track" ref={track}>
       <h1>Neyker Arias — Neyker Arias —&nbsp;</h1><h1 aria-hidden="true">Neyker Arias — Neyker Arias —&nbsp;</h1>
     </div></div>
@@ -37,11 +37,11 @@ export function Hero(){
 
 export function AboutShort(){
   return <section className="aboutShort">
-    <p className="big fadeUp">Suporte, redes e software com julgamento humano. Construo produtos digitais que funcionam na operação real — do diagnóstico de rede ao site multipáginas com animação e 3D.</p>
+    <p className="big fadeUp">Support, networks and software with human judgment. I build digital products that work in real operations — from network diagnostics to multi-page websites with motion and 3D.</p>
     <div className="side fadeUp">
-      <p>Analista de suporte de TI desde 2022 e fundador da ARIAS Tecnologia. Formação Cisco Networking Academy, técnico em informática no SENAC e o caminho rumo a engenheiro de redes, software e white hat.</p>
+      <p>IT support analyst since 2022 and founder of ARIAS Tecnologia. Cisco Networking Academy training, an IT technician program at SENAC, and a clear path toward network engineering, software and white-hat security.</p>
     </div>
-    <Magnetic><Link className="btn dark circle" href="/sobre">Sobre mim</Link></Magnetic>
+    <Magnetic><Link className="btn dark circle" href="/sobre">About me</Link></Magnetic>
   </section>;
 }
 
@@ -61,20 +61,22 @@ export function Works(){
     return ()=>{cancelAnimationFrame(raf);removeEventListener('mousemove',move)};
   },[]);
   return <section className="works">
-    <span className="label">Trabalhos recentes</span>
+    <span className="label">Recent work</span>
     <div onMouseLeave={()=>setActive(null)}>
-      {MAIN.map(p=><Link key={p.slug} href={`/projetos/${p.slug}`} className="workRow fadeUp" onMouseEnter={()=>setActive(p)}>
+      {MAIN.map(p=>{const inner=<>
         {p.img&&<img className="thumb" src={p.img} alt={p.title}/>}
         <h3>{p.title}</h3>
         <span className="cat">{p.cat}<br/>{p.tags.join(' & ')}</span>
-      </Link>)}
+      </>;return p.url
+        ? <a key={p.slug} href={p.url} target="_blank" rel="noreferrer" className="workRow fadeUp" onMouseEnter={()=>setActive(p)}>{inner}</a>
+        : <Link key={p.slug} href={`/projetos/${p.slug}`} className="workRow fadeUp" onMouseEnter={()=>setActive(p)}>{inner}</Link>})}
     </div>
     <div ref={float} className={`previewFloat ${active?'on':''}`} style={{background:active?.color||'#1C1D20'}}>
       {active&&(active.img?<img src={active.img} alt=""/>:<span className="coverTitle">{active.title}</span>)}
     </div>
-    <div ref={cursor} className={`cursorVer ${active?'on':''}`}>Ver</div>
+    <div ref={cursor} className={`cursorVer ${active?'on':''}`}>View</div>
     <div className="moreWorks">
-      <Magnetic><Link className="btn" href="/projetos">Mais trabalhos<sup>{ALL.length}</sup></Link></Magnetic>
+      <Magnetic><Link className="btn" href="/projetos">More work<sup>{ALL.length}</sup></Link></Magnetic>
     </div>
   </section>;
 }

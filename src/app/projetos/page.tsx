@@ -5,14 +5,14 @@ import {projects} from '@/lib/data';
 import {Lines} from '@/components/Chrome';
 type P=typeof projects[number]&{img?:string;url?:string};
 const ALL=projects as P[];
-const CATS=['Todos','Sites & Produto','Sistemas','Redes & Segurança','Modelos'];
-const LOCAL:Record<string,string>={'Sites & Produto':'Manaus / Remoto','Sistemas':'Manaus','Redes & Segurança':'Manaus','Modelos':'Demonstração'};
+const CATS=['All','Websites & Product','Systems','Networks & Security','Models'];
+const LOCAL:Record<string,string>={'Websites & Product':'Manaus / Remote','Systems':'Manaus','Networks & Security':'Manaus','Models':'Concept'};
 export default function Page(){
-  const [cat,setCat]=useState('Todos');
+  const [cat,setCat]=useState('All');
   const [view,setView]=useState<'lista'|'grade'>('lista');
   const [active,setActive]=useState<P|null>(null);
   const float=useRef<HTMLDivElement>(null),cursor=useRef<HTMLDivElement>(null);
-  const list=ALL.filter(p=>cat==='Todos'||p.cat===cat);
+  const list=ALL.filter(p=>cat==='All'||p.cat===cat);
   useEffect(()=>{
     if(matchMedia('(hover:none)').matches)return;
     let tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,raf=0;
@@ -25,34 +25,37 @@ export default function Page(){
     return ()=>{cancelAnimationFrame(raf);removeEventListener('mousemove',move)};
   },[]);
   return <section className="pageTop">
-    <h1><Lines lines={['Projetos &']}/><span className="rl"><span style={{transitionDelay:'.09s'}}>operações<sup>{ALL.length}</sup></span></span></h1>
+    <h1><Lines lines={['Work &']}/><span className="rl"><span style={{transitionDelay:'.09s'}}>operations<sup>{ALL.length}</sup></span></span></h1>
     <div className="filters">
       {CATS.map(c=><button key={c} className={c===cat?'on':''} onClick={()=>setCat(c)}>{c}</button>)}
       <div className="viewToggle">
-        <button aria-label="Vista em lista" className={view==='lista'?'on':''} onClick={()=>setView('lista')}>☰</button>
-        <button aria-label="Vista em grade" className={view==='grade'?'on':''} onClick={()=>setView('grade')}>▦</button>
+        <button aria-label="List view" className={view==='lista'?'on':''} onClick={()=>setView('lista')}>☰</button>
+        <button aria-label="Grid view" className={view==='grade'?'on':''} onClick={()=>setView('grade')}>▦</button>
       </div>
     </div>
     {view==='lista'
       ? <div onMouseLeave={()=>setActive(null)}>
-          <div className="tableHead"><span className="label">Cliente / Projeto</span><span className="label">Local</span><span className="label">Serviços</span><span className="label">Ano</span></div>
-          {list.map(p=><Link key={p.slug} href={`/projetos/${p.slug}`} className="tableRow" onMouseEnter={()=>setActive(p)}>
-            <h3>{p.title}</h3><span>{LOCAL[p.cat]}</span><span>{p.tags.join(' & ')}</span><span>{p.year}</span>
-          </Link>)}
+          <div className="tableHead"><span className="label">Client / Project</span><span className="label">Location</span><span className="label">Services</span><span className="label">Year</span></div>
+          {list.map(p=>{const inner=<><h3>{p.title}</h3><span>{LOCAL[p.cat]}</span><span>{p.tags.join(' & ')}</span><span>{p.year}</span></>;
+            return p.url
+              ? <a key={p.slug} href={p.url} target="_blank" rel="noreferrer" className="tableRow" onMouseEnter={()=>setActive(p)}>{inner}</a>
+              : <Link key={p.slug} href={`/projetos/${p.slug}`} className="tableRow" onMouseEnter={()=>setActive(p)}>{inner}</Link>})}
         </div>
       : <div className="gridTiles">
-          {list.map(p=><Link key={p.slug} href={`/projetos/${p.slug}`} className="tile fadeUp">
+          {list.map(p=>{const inner=<>
             <div className="tileMedia" style={{background:p.color}}>
               {p.img?<img src={p.img} alt={p.title}/>:<span className="coverTitle">{p.title}</span>}
             </div>
             <h3>{p.title}</h3>
             <div className="tileMeta"><span>{p.tags.join(' & ')}</span><span>{p.year}</span></div>
-          </Link>)}
+          </>;return p.url
+            ? <a key={p.slug} href={p.url} target="_blank" rel="noreferrer" className="tile fadeUp">{inner}</a>
+            : <Link key={p.slug} href={`/projetos/${p.slug}`} className="tile fadeUp">{inner}</Link>})}
         </div>}
     <div ref={float} className={`previewFloat ${active&&view==='lista'?'on':''}`} style={{background:active?.color||'#1C1D20'}}>
       {active&&(active.img?<img src={active.img} alt=""/>:<span className="coverTitle">{active.title}</span>)}
     </div>
-    <div ref={cursor} className={`cursorVer ${active&&view==='lista'?'on':''}`}>Ver</div>
+    <div ref={cursor} className={`cursorVer ${active&&view==='lista'?'on':''}`}>View</div>
     <div style={{height:150}}/>
   </section>;
 }

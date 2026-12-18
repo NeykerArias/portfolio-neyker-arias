@@ -198,3 +198,28 @@ footer.site .ctaRow .mag{right:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rl>span{transform:none}.fadeUp{opacity:1;transform:none}}
 @media(max-width:900px){.heroRole{text-shadow:0 2px 18px rgba(0,0,0,.45)}}
+/* About — editorial photo composition (model-like, different positions) */
+.aboutGrid{grid-template-columns:.92fr 1.08fr;border-top:1px solid rgba(28,29,32,.15);margin:0 var(--pad);padding:90px 0 60px}
+.aboutPhoto{overflow:hidden;position:relative}
+.aboutPhoto img{width:100%;height:112%;object-fit:cover;will-change:transform;filter:grayscale(1) contrast(1.04)}
+.aboutPhoto.main{aspect-ratio:4/5}
+.aboutPhoto.main img{object-position:center 6%}
+.aboutText{position:relative;padding-bottom:120px}
+.aboutText .lead{font-size:clamp(24px,2vw,34px);line-height:1.45;font-weight:500;max-width:680px}
+.aboutCta{position:absolute;left:-110px;bottom:0;z-index:5}
+.aboutGallery{padding:60px var(--pad) 170px}
+.aboutPhoto.street{width:82%;margin-left:auto;aspect-ratio:16/8.6}
+.aboutPhoto.street img{object-position:center 32%}
+.aboutPhoto.desk{width:56%;aspect-ratio:4/3;margin-top:-9vw;position:relative;z-index:2}
+.aboutPhoto.desk img{object-position:center 30%}
+.aboutPhoto figcaption{position:absolute;left:18px;bottom:14px;z-index:2}.aboutPhoto figcaption .label{color:#fff;opacity:.9;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.aboutPhoto figcaption .label{opacity:.7}
+.helpTitle{grid-column:1/-1;font-size:clamp(34px,3.4vw,58px);font-weight:500;margin-bottom:10px}
+@media(max-width:900px){
+ .aboutGrid{grid-template-columns:1fr;margin:0 24px;padding:60px 0 40px}
+ .aboutText{padding-bottom:0}
+ .aboutCta{position:static;display:block;margin-top:44px}
+ .aboutGallery{padding:40px 24px 130px}
+ .aboutPhoto.street{width:100%}
+ .aboutPhoto.desk{width:88%;margin-top:56px}
+}

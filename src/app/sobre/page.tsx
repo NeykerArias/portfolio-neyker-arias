@@ -1,24 +1,41 @@
-import {Globe} from '@/components/Chrome';
+import Link from 'next/link';
+import {Globe,Magnetic} from '@/components/Chrome';
+import Parallax from '@/components/Parallax';
 export default function Page(){
   return <>
     <section className="aboutHero">
-      <h1><span className="rl"><span>Tecnologia aplicada,</span></span><span className="rl"><span style={{transitionDelay:'.09s'}}>sem enrolação.</span></span></h1>
+      <h1><span className="rl"><span>Technology that works,</span></span><span className="rl"><span style={{transitionDelay:'.09s'}}>explained clearly.</span></span></h1>
       <Globe size={40}/>
     </section>
     <section className="aboutGrid">
-      <img className="photo fadeUp" src="/neyker-rua.webp" alt="Neyker Arias em Manaus"/>
-      <div className="fadeUp">
-        <span className="label" style={{display:'block',marginBottom:34}}>Sobre mim</span>
-        <p>Sou <b>Neyker Arias</b>, analista de suporte de TI em Manaus desde 2022 e fundador da <b>ARIAS Tecnologia</b>. Trabalho com suporte de hardware e software, redes, infraestrutura, câmeras de segurança IP e desenvolvimento de sites e sistemas.</p>
-        <p>Na formação Cisco Networking Academy concluí os cursos <b>CCNA: Introduction to Networks (ITN)</b> e <b>CCNA: Switching, Routing and Wireless Essentials (SRWE)</b> — conclusão de curso NetAcad, no caminho para a certificação oficial. Também curso <b>Técnico em Informática no SENAC</b>, com conclusão prevista para 2027.</p>
-        <p>Português e espanhol nativos, inglês intermediário/avançado e noções de francês e italiano. Atendo clientes no Brasil e no exterior, sempre na língua e na moeda local.</p>
-        <p>O objetivo é claro: tornar-me engenheiro de redes Cisco e de software, e atuar como <b>white hat</b> — segurança ofensiva ética a serviço de quem constrói. Cada site que entrego nasce com estrutura própria, movimento profissional e padrão de design sênior, sem modelo repetido.</p>
+      <figure className="aboutPhoto main fadeUp">
+        <Parallax src="/neyker-about-1.webp" alt="Portrait of Neyker Arias"/>
+      </figure>
+      <div className="aboutText fadeUp">
+        <span className="label" style={{display:'block',marginBottom:34}}>About me</span>
+        <p className="lead">I&apos;m <b>Neyker Arias</b>, an IT support analyst based in Manaus, Brazil, working in real operations since 2022 — and the founder of <b>ARIAS Tecnologia</b>, where I build websites, systems and automations for local businesses.</p>
+        <p>My day-to-day covers hardware and software support, networks, infrastructure, IP security cameras and data management. That operational background shapes everything I ship: if it doesn&apos;t survive a busy Monday morning, it isn&apos;t finished.</p>
+        <p>Through the Cisco Networking Academy I completed the <b>CCNA: Introduction to Networks (ITN)</b> and <b>CCNA: Switching, Routing and Wireless Essentials (SRWE)</b> courses — NetAcad course completion, on the path to the official certification. I&apos;m also studying to become an <b>IT Technician at SENAC</b>, graduating in 2027.</p>
+        <p>Native Portuguese and Spanish, intermediate-to-advanced English, and basic French and Italian. I work with clients in Brazil and abroad, always in their language and local currency.</p>
+        <p>The goal is clear: become a Cisco network engineer and software developer, and work as a <b>white hat</b> — ethical offensive security in service of the people who build. Every website I deliver has its own structure, professional motion and a senior design standard. No repeated templates.</p>
+        <span className="aboutCta"><Magnetic><Link className="btn blue circle" href="/contato">Contact</Link></Magnetic></span>
       </div>
     </section>
+    <section className="aboutGallery">
+      <figure className="aboutPhoto street fadeUp">
+        <Parallax src="/neyker-rua.webp" alt="Neyker Arias on a street in the city"/>
+        <figcaption><span className="label">Manaus, Brazil — where it all runs</span></figcaption>
+      </figure>
+      <figure className="aboutPhoto desk fadeUp">
+        <Parallax src="/neyker-about-2.webp" alt="Neyker Arias working on a laptop"/>
+        <figcaption><span className="label">Support, networks &amp; code — same desk</span></figcaption>
+      </figure>
+    </section>
     <section className="threeCols">
-      <div className="fadeUp"><span className="num">01</span><h3>Suporte &amp; Redes</h3><p>Diagnóstico rápido, conectividade estável, Wi-Fi, switches e roteadores. Operação real desde 2022, com documentação e comunicação clara com o usuário.</p></div>
-      <div className="fadeUp"><span className="num">02</span><h3>Software &amp; Sites</h3><p>Sites multipáginas, sistemas e automações em Next.js, Astro, TypeScript e Node — com UX/UI sênior, animações, 3D interativo e publicação profissional.</p></div>
-      <div className="fadeUp"><span className="num">03</span><h3>Segurança</h3><p>CFTV IP Hikvision, fundamentos de cibersegurança e automação responsável. Segurança como direção, não como acessório.</p></div>
+      <h2 className="helpTitle fadeUp">I can help you with…</h2>
+      <div className="fadeUp"><span className="num">01</span><h3>Support &amp; Networks</h3><p>Fast diagnostics, stable connectivity, Wi-Fi, switches and routers. Real operations since 2022, with clear documentation and communication with every user.</p></div>
+      <div className="fadeUp"><span className="num">02</span><h3>Software &amp; Websites</h3><p>Multi-page websites, systems and automations in Next.js, Astro, TypeScript and Node — senior UX/UI, animation, interactive 3D and professional publishing.</p></div>
+      <div className="fadeUp"><span className="num">03</span><h3>Security</h3><p>Hikvision IP CCTV, cybersecurity fundamentals and responsible automation. Security as a direction, not an accessory.</p></div>
     </section>
   </>;
 }
