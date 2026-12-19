@@ -131,7 +131,7 @@ export default function Chrome({children}:{children:React.ReactNode}){
     {path!=='/contato'&&<footer className="site">
       <div className="ctaRow">
         <div className="avatarRow">
-          <img className="avatar" src="/neyker-estudio-sm.webp" alt="Neyker Arias" width={96} height={96} loading="lazy" decoding="async"/>
+          <img className="avatar" src="/neyker-estudio-sm.webp?v=3" alt="Neyker Arias" width={96} height={96} loading="lazy" decoding="async"/>
           <h2>Let's work<br/>together</h2>
         </div>
         <Magnetic><Link className="btn blue circle" href="/contato">Get in touch</Link></Magnetic>

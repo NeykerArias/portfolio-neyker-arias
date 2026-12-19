@@ -5,7 +5,7 @@ import {Magnetic} from '@/components/Chrome';
 import Parallax from '@/components/Parallax';
 type P=typeof projects[number]&{img?:string;url?:string;repo?:string};
 const ALL=projects as P[];
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const pr=ALL.find(x=>x.slug===slug);return pr?{title:`${pr.title} — Neyker Arias`,description:pr.desc,alternates:{canonical:`/projetos/${slug}`},openGraph:{title:`${pr.title} — Neyker Arias`,description:pr.desc,url:`https://portfolio-neyker-arias.vercel.app/projetos/${slug}`,siteName:'Neyker Arias',type:'website',locale:'en_US',images:[pr.img||'/og-neyker.jpg']},twitter:{card:'summary_large_image',title:`${pr.title} — Neyker Arias`,description:pr.desc,images:[pr.img||'/og-neyker.jpg']}}:{}}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const pr=ALL.find(x=>x.slug===slug);return pr?{title:`${pr.title} — Neyker Arias`,description:pr.desc,alternates:{canonical:`/projetos/${slug}`},openGraph:{title:`${pr.title} — Neyker Arias`,description:pr.desc,url:`https://portfolio-neyker-arias.vercel.app/projetos/${slug}`,siteName:'Neyker Arias',type:'website',locale:'en_US',images:[pr.img||'/og-neyker.jpg?v=3']},twitter:{card:'summary_large_image',title:`${pr.title} — Neyker Arias`,description:pr.desc,images:[pr.img||'/og-neyker.jpg?v=3']}}:{}}
 export function generateStaticParams(){return ALL.map(p=>({slug:p.slug}))}
 export default async function Page({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params;

@@ -9,7 +9,7 @@ export default function Page(){
   };
   return <section className="contactPage">
     <div className="contactTop">
-      <img className="avatar" src="/neyker-estudio-sm.webp" alt="Neyker Arias" width={96} height={96} decoding="async"/>
+      <img className="avatar" src="/neyker-estudio-sm.webp?v=3" alt="Neyker Arias" width={96} height={96} decoding="async"/>
       <h1>Let's start<br/>a project together</h1>
     </div>
     <div className="contactGrid">

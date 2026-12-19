@@ -1,4 +1,4 @@
-export const metadata={title:'About — Neyker Arias',description:'IT support analyst and software developer in Brazil. Networks, cybersecurity, infrastructure and websites.',alternates:{canonical:'/sobre'},openGraph:{images:['/og-neyker.jpg'],title:'About — Neyker Arias',description:'IT support analyst and software developer in Brazil. Networks, cybersecurity, infrastructure and websites.',url:'https://portfolio-neyker-arias.vercel.app/sobre'}};
+export const metadata={title:'About — Neyker Arias',description:'IT support analyst and software developer in Brazil. Networks, cybersecurity, infrastructure and websites.',alternates:{canonical:'/sobre'},openGraph:{images:['/og-neyker.jpg?v=3'],title:'About — Neyker Arias',description:'IT support analyst and software developer in Brazil. Networks, cybersecurity, infrastructure and websites.',url:'https://portfolio-neyker-arias.vercel.app/sobre'}};
 import Link from 'next/link';
 import {Globe,Magnetic} from '@/components/Chrome';
 import Parallax from '@/components/Parallax';
@@ -10,7 +10,7 @@ export default function Page(){
     </section>
     <section className="aboutGrid">
       <figure className="aboutPhoto main fadeUp">
-        <Parallax src="/neyker-about-1.webp" alt="Portrait of Neyker Arias"/>
+        <Parallax src="/neyker-about-1.webp?v=3" alt="Portrait of Neyker Arias"/>
       </figure>
       <div className="aboutText fadeUp">
         <span className="label" style={{display:'block',marginBottom:34}}>About me</span>
@@ -24,11 +24,11 @@ export default function Page(){
     </section>
     <section className="aboutGallery">
       <figure className="aboutPhoto street fadeUp">
-        <Parallax src="/neyker-rua.webp" alt="Neyker Arias on a street in the city"/>
+        <Parallax src="/neyker-rua.webp?v=3" alt="Neyker Arias on a street in the city"/>
         <figcaption><span className="label">Brazil — where it all runs</span></figcaption>
       </figure>
       <figure className="aboutPhoto desk fadeUp">
-        <Parallax src="/neyker-about-2.webp" alt="Neyker Arias working on a laptop"/>
+        <Parallax src="/neyker-about-2.webp?v=3" alt="Neyker Arias working on a laptop"/>
         <figcaption><span className="label">Support, networks &amp; code — same desk</span></figcaption>
       </figure>
     </section>
