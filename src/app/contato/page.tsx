@@ -4,7 +4,7 @@ export default function Page(){
   const submit=(e:React.FormEvent<HTMLFormElement>)=>{
     e.preventDefault();
     const f=new FormData(e.currentTarget);
-    const msg=`Hi Neyker, I'm ${f.get('nome')}.%0A%0A${encodeURIComponent(String(f.get('mensagem')||''))}%0A%0AService: ${encodeURIComponent(String(f.get('servico')||''))} · Organization: ${encodeURIComponent(String(f.get('org')||'-'))} · Email: ${encodeURIComponent(String(f.get('email')||''))}`;
+    const msg=`Hi Neyker, I'm ${encodeURIComponent(String(f.get('nome')||''))}.%0A%0A${encodeURIComponent(String(f.get('mensagem')||''))}%0A%0AService: ${encodeURIComponent(String(f.get('servico')||''))} · Organization: ${encodeURIComponent(String(f.get('org')||'-'))} · Email: ${encodeURIComponent(String(f.get('email')||''))}`;
     open(`https://wa.me/5592982375858?text=${msg}`,'_blank','noopener,noreferrer');
   };
   return <section className="contactPage">
