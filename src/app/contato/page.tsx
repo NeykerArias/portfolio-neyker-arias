@@ -14,14 +14,14 @@ export default function Page(){
     </div>
     <div className="contactGrid">
       <form onSubmit={submit}>
-        <div className="field"><label htmlFor="f-nome"><span className="n">01</span>What is your name?</label><input id="f-nome" name="nome" autoComplete="name" required placeholder="Your name *"/></div>
-        <div className="field"><label htmlFor="f-email"><span className="n">02</span>What is your email?</label><input id="f-email" name="email" autoComplete="email" type="email" required placeholder="you@company.com *"/></div>
-        <div className="field"><label htmlFor="f-org"><span className="n">03</span>What is the name of your organization?</label><input id="f-org" name="org" autoComplete="organization" placeholder="Company or project"/></div>
+        <div className="field"><label htmlFor="f-nome"><span className="n">01</span>What is your name?</label><input id="f-nome" name="nome" autoComplete="name" maxLength={100} required placeholder="Your name *"/></div>
+        <div className="field"><label htmlFor="f-email"><span className="n">02</span>What is your email?</label><input id="f-email" name="email" autoComplete="email" type="email" maxLength={254} required placeholder="you@company.com *"/></div>
+        <div className="field"><label htmlFor="f-org"><span className="n">03</span>What is the name of your organization?</label><input id="f-org" name="org" autoComplete="organization" maxLength={150} placeholder="Company or project"/></div>
         <div className="field"><label htmlFor="f-servico"><span className="n">04</span>What service are you looking for?</label>
           <select id="f-servico" name="servico" defaultValue="Professional website">
             <option>Professional website</option><option>System / automation</option><option>Networks &amp; infrastructure</option><option>Cameras &amp; security</option><option>IT support</option><option>Other</option>
           </select></div>
-        <div className="field"><label htmlFor="f-mensagem"><span className="n">05</span>Your message</label><textarea id="f-mensagem" name="mensagem" rows={4} required placeholder="Tell me about your project... *"/></div>
+        <div className="field"><label htmlFor="f-mensagem"><span className="n">05</span>Your message</label><textarea id="f-mensagem" name="mensagem" rows={4} maxLength={1000} required placeholder="Tell me about your project... *"/></div>
         <div className="sendRow"><Magnetic><button className="btn blue circle" type="submit">Send it!</button></Magnetic></div>
       </form>
       <aside className="contactSide">

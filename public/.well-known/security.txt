@@ -1,0 +1,4 @@
+Contact: mailto:ariastecnologias@gmail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: pt, en, es
+Canonical: https://portfolio-neyker-arias.vercel.app/.well-known/security.txt
