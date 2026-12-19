@@ -1,4 +1,4 @@
-export const metadata={title:'About — Neyker Arias',description:'IT support analyst and software developer in Manaus, Brazil. Networks, cybersecurity, infrastructure and websites.',alternates:{canonical:'/sobre'},openGraph:{images:['/og-neyker.jpg'],title:'About — Neyker Arias',description:'IT support analyst and software developer in Manaus, Brazil. Networks, cybersecurity, infrastructure and websites.',url:'https://portfolio-neyker-arias.vercel.app/sobre'}};
+export const metadata={title:'About — Neyker Arias',description:'IT support analyst and software developer in Brazil. Networks, cybersecurity, infrastructure and websites.',alternates:{canonical:'/sobre'},openGraph:{images:['/og-neyker.jpg'],title:'About — Neyker Arias',description:'IT support analyst and software developer in Brazil. Networks, cybersecurity, infrastructure and websites.',url:'https://portfolio-neyker-arias.vercel.app/sobre'}};
 import Link from 'next/link';
 import {Globe,Magnetic} from '@/components/Chrome';
 import Parallax from '@/components/Parallax';
@@ -14,7 +14,7 @@ export default function Page(){
       </figure>
       <div className="aboutText fadeUp">
         <span className="label" style={{display:'block',marginBottom:34}}>About me</span>
-        <p className="lead">I&apos;m <b>Neyker Arias</b>, an IT support analyst based in Manaus, Brazil, working in real operations since 2022 — and the founder of <b>ARIAS Tecnologia</b>, where I build websites, systems and automations for local businesses.</p>
+        <p className="lead">I&apos;m <b>Neyker Arias</b>, an IT support analyst based in Brazil, working in real operations since 2022 — and the founder of <b>ARIAS Tecnologia</b>, where I build websites, systems and automations for local businesses.</p>
         <p>My day-to-day covers hardware and software support, networks, infrastructure, IP security cameras and data management. That operational background shapes everything I ship: if it doesn&apos;t survive a busy Monday morning, it isn&apos;t finished.</p>
         <p>Through the Cisco Networking Academy I completed the <b>CCNA: Introduction to Networks (ITN)</b> and <b>CCNA: Switching, Routing and Wireless Essentials (SRWE)</b> courses — NetAcad course completion, on the path to the official certification. I&apos;m also studying to become an <b>IT Technician at SENAC</b>, graduating in 2027.</p>
         <p>Native Portuguese and Spanish, intermediate-to-advanced English, and basic French and Italian. I work with clients in Brazil and abroad, always in their language and local currency.</p>
@@ -25,7 +25,7 @@ export default function Page(){
     <section className="aboutGallery">
       <figure className="aboutPhoto street fadeUp">
         <Parallax src="/neyker-rua.webp" alt="Neyker Arias on a street in the city"/>
-        <figcaption><span className="label">Manaus, Brazil — where it all runs</span></figcaption>
+        <figcaption><span className="label">Brazil — where it all runs</span></figcaption>
       </figure>
       <figure className="aboutPhoto desk fadeUp">
         <Parallax src="/neyker-about-2.webp" alt="Neyker Arias working on a laptop"/>

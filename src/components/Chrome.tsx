@@ -142,7 +142,7 @@ export default function Chrome({children}:{children:React.ReactNode}){
       </div>
       <div className="footBar">
         <span><span className="label" style={{display:'block',marginBottom:8}}>Version</span>© 2026 Neyker Arias<br/><span className="socials" style={{marginTop:10}}><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/cookies">Cookies</Link></span></span>
-        <span><span className="label" style={{display:'block',marginBottom:8}}>Local time</span>Manaus, Brazil — {time}</span>
+        <span><span className="label" style={{display:'block',marginBottom:8}}>Local time</span>Brazil — {time}</span>
         <span><span className="label" style={{display:'block',marginBottom:8}}>Socials</span>
           <span className="socials">
             <a href="https://github.com/NeykerArias" target="_blank" rel="noreferrer">GitHub</a>

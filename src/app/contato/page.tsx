@@ -33,12 +33,12 @@ export default function Page(){
           <a href="https://www.linkedin.com/in/neyker-arias-9a956b207/" target="_blank" rel="noreferrer">LinkedIn</a>
           <a href="https://instagram.com/arias.tecnologia" target="_blank" rel="noreferrer">Instagram</a></div>
         <div><span className="label" style={{color:'#fff'}}>Location</span>
-          <span style={{display:'block',marginTop:12}}>Manaus, Amazonas — Brazil</span></div>
+          <span style={{display:'block',marginTop:12}}>Brazil</span></div>
       </aside>
     </div>
     <div className="contactFoot footBar">
       <span>© 2026 Neyker Arias — ARIAS Tecnologia</span>
-      <span>Manaus, AM</span>
+      <span>Brazil</span>
     </div>
   </section>;
 }

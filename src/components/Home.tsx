@@ -28,7 +28,7 @@ export function Hero(){
   },[]);
   return <section className="hero">
     <img className="heroPhoto" src="/neyker-rua.webp" srcSet="/neyker-rua-768.webp 768w, /neyker-rua-1200.webp 1200w, /neyker-rua.webp 2048w" sizes="(max-width: 768px) 100vw, (max-width: 1452px) 62vw, 900px" alt="Neyker Arias" fetchPriority="high" decoding="async"/>
-    <div className="heroLoc"><span>Located<br/>in Manaus, Brazil</span><Globe/></div>
+    <div className="heroLoc"><span>Located<br/>in Brazil</span><Globe/></div>
     <div className="heroRole"><span className="arrow">↘</span>IT Support Analyst &amp; Software Developer</div>
     <div className="heroName"><div className="track" ref={track}>
       <h1>Neyker Arias — Neyker Arias —&nbsp;</h1><h1 aria-hidden="true">Neyker Arias — Neyker Arias —&nbsp;</h1>

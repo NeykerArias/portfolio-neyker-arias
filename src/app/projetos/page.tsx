@@ -6,7 +6,7 @@ import {Lines} from '@/components/Chrome';
 type P=typeof projects[number]&{img?:string;url?:string};
 const ALL=projects as P[];
 const CATS=['All','Websites & Product','Systems','Networks & Security','Models'];
-const LOCAL:Record<string,string>={'Websites & Product':'Manaus / Remote','Systems':'Manaus','Networks & Security':'Manaus','Models':'Concept'};
+const LOCAL:Record<string,string>={'Websites & Product':'Brazil / Remote','Systems':'Brazil','Networks & Security':'Brazil','Models':'Concept'};
 export default function Page(){
   const [cat,setCat]=useState('All');
   const [view,setView]=useState<'lista'|'grade'>('lista');
