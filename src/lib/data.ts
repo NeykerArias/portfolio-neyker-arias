@@ -22,3 +22,4 @@ export const projects=[
 {slug:'modelo-seasats-vigia',title:'Seasats — VIGIA',cat:'Models',year:'2026',desc:'Maritime technology and monitoring.',tags:['Model','UX/UI','Multi-page'],url:'https://modelo-seasats-vigia.vercel.app/',color:'#38BDF8',img:'/previa-modelo-seasats-vigia.jpg?v=3'},
 {slug:'modelo-aupale',title:'Aupale Águas Claras',cat:'Models',year:'2026',desc:'A premium Brazilian distillery experience.',tags:['Model','UX/UI','Multi-page'],url:'https://modelo-aupale.vercel.app/',color:'#C07A35',img:'/previa-modelo-aupale.jpg?v=4'}];
 export const skills=['IT Support','Cisco Networks','Infrastructure','Cybersecurity','TypeScript','Node.js','Next.js','Astro','React','Three.js','GSAP','UX/UI','SQLite','Supabase','IP CCTV','Automation'];
+
