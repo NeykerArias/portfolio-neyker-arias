@@ -6,7 +6,7 @@ import {Globe,Magnetic} from './Chrome';
 
 type P=typeof projects[number]&{img?:string;url?:string};
 const ALL=projects as P[];
-const MAIN=['kora-systems','nexus-flow-ai','otica-visao-prime','spine-fisio','helpdesk-arias','redes-infra','cftv-seguranca']
+const MAIN=['aura-ecommerce','kora-systems','nexus-flow-ai','otica-visao-prime','spine-fisio','helpdesk-arias','redes-infra','cftv-seguranca']
   .map(s=>ALL.find(p=>p.slug===s)!).filter(Boolean);
 
 export function Hero(){
